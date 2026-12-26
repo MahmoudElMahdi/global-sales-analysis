@@ -1,0 +1,113 @@
+table dimCustomer
+	lineageTag: 53fc503a-407f-4c90-8a6a-9a7ebd60c6d8
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4df51051-3ca0-4ac1-86a7-41bff8a6deb7
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeographyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4db0e3ee-75d1-440b-aa4d-ac84e4e42876
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 3686d163-ba7d-4411-9c95-4baeccb09333
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: fb6c6a1c-9376-424c-a436-a2ae19a7561c
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Username
+		dataType: string
+		lineageTag: 66ac9d73-9bef-4062-badf-21faf7b32c83
+		summarizeBy: none
+		sourceColumn: Username
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 8b9a9fa1-5b58-464e-8e12-e34fb7cc706d
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 08ea60a8-07a6-4124-9cd0-126908027bf2
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Buckets'
+		dataType: string
+		lineageTag: 7d453bba-bb7a-44c9-971f-19cc4ccae009
+		summarizeBy: none
+		sourceColumn: Age Buckets
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of Sales' = COUNTX(RELATEDTABLE(factInternetSales),factInternetSales[SalesOrderNumber])
+		formatString: 0
+		lineageTag: 846c2fc1-ea4d-43b8-ac12-cc23c9cc66d9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Number' = CONCATENATEX(RELATEDTABLE(factInternetSales), factInternetSales[SalesOrderNumber], ", ",[Sales Amount EUR],ASC)
+		lineageTag: c1153cc6-5da9-4a92-a1e2-60e362891c89
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimCustomer-8d26cc12-b22c-41cd-96ca-b4659516959d = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Source), null, true),
+				    dimCustomer_Sheet = Source{[Item="dimCustomer",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dimCustomer_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerKey", Int64.Type}, {"GeographyKey", Int64.Type}, {"CustomerAlternateKey", type text}, {"Title", type text}, {"FirstName", type text}, {"MiddleName", type text}, {"LastName", type text}, {"NameStyle", Int64.Type}, {"BirthDate", type date}, {"MaritalStatus", type text}, {"Suffix", type text}, {"Gender", type text}, {"EmailAddress", type text}, {"YearlyIncome", Int64.Type}, {"TotalChildren", Int64.Type}, {"NumberChildrenAtHome", Int64.Type}, {"EnglishEducation", type text}, {"SpanishEducation", type text}, {"FrenchEducation", type text}, {"EnglishOccupation", type text}, {"SpanishOccupation", type text}, {"FrenchOccupation", type text}, {"HouseOwnerFlag", Int64.Type}, {"NumberCarsOwned", Int64.Type}, {"AddressLine1", type text}, {"AddressLine2", type text}, {"Phone", type text}, {"DateFirstPurchase", type date}, {"CommuteDistance", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","F","Female",Replacer.ReplaceText,{"Gender"}),
+				    #"change M/F to whole word" = Table.ReplaceValue(#"Replaced Value","M","Male",Replacer.ReplaceText,{"Gender"}),
+				    #"Merged Columns" = Table.CombineColumns(#"change M/F to whole word",{"FirstName", "LastName"},Combiner.CombineTextByDelimiter(" ", QuoteStyle.None),"Customer Name"),
+				    #"Extracted Text Before Delimiter" = Table.TransformColumns(#"Merged Columns", {{"EmailAddress", each Text.BeforeDelimiter(_, "@"), type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Extracted Text Before Delimiter",{{"EmailAddress", "Username"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"CustomerAlternateKey", "Title", "MiddleName", "NameStyle", "Suffix", "YearlyIncome", "TotalChildren", "NumberChildrenAtHome", "EnglishEducation", "SpanishEducation", "FrenchEducation", "EnglishOccupation", "SpanishOccupation", "FrenchOccupation", "HouseOwnerFlag", "NumberCarsOwned", "AddressLine1", "AddressLine2", "Phone", "DateFirstPurchase", "CommuteDistance"}),
+				    #"Inserted Age" = Table.AddColumn(#"Removed Columns", "Age", each Date.From(DateTime.LocalNow()) - [BirthDate], type duration),
+				    #"Inserted Total Years" = Table.AddColumn(#"Inserted Age", "Total Years", each Duration.TotalDays([Age]) / 365, type number),
+				    #"Inserted Round Down" = Table.AddColumn(#"Inserted Total Years", "Round Down", each Number.RoundDown([Total Years]), Int64.Type),
+				    #"Calculated Total Years" = Table.TransformColumns(#"Inserted Round Down",{{"Age", each Duration.TotalDays(_) / 365, type number}}),
+				    #"Rounded Down" = Table.TransformColumns(#"Calculated Total Years",{{"Age", Number.RoundDown, Int64.Type}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Rounded Down",{"Round Down", "Total Years", "BirthDate"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Columns1", "Age Buckets", each if [Age] >= 50 then "50 Plus" else if [Age] >= 40 then "40 Plus" else if [Age] >= 30 then "30 Plus" else "Others"),
+				    #"Sorted Rows" = Table.Sort(#"Added Conditional Column",{{"Age Buckets", Order.Ascending}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Sorted Rows", each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

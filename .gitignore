@@ -1,0 +1,22 @@
+# Power BI Project (.pbip) local cache & user settings
+*.abf
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+localSettings.json
+**/.pbi/editorSettings.json
+
+# Office / Excel / PowerPoint temporary lock files
+~$*.xlsx
+~$*.pptx
+~$*.docx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/

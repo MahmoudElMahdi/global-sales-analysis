@@ -1,0 +1,83 @@
+table 'Data Profile'
+	lineageTag: 1013b5f0-072a-4009-8718-c386c63cc0d1
+
+	column Column
+		dataType: string
+		lineageTag: f91afcc2-1471-42da-b14b-7552cc6e33dc
+		summarizeBy: none
+		sourceColumn: Column
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min
+		dataType: string
+		lineageTag: 808240db-79ad-4d8d-a91f-97fb6a630770
+		summarizeBy: none
+		sourceColumn: Min
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max
+		dataType: string
+		lineageTag: 603ac105-8b04-4009-afac-5952c98a4e34
+		summarizeBy: none
+		sourceColumn: Max
+
+		annotation SummarizationSetBy = Automatic
+
+	column Average
+		dataType: string
+		lineageTag: ce9eea01-29a7-440a-bd17-48634fb297e7
+		summarizeBy: none
+		sourceColumn: Average
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardDeviation
+		dataType: double
+		lineageTag: d8c9712f-8bc2-4964-9c93-bd1e79956b73
+		summarizeBy: sum
+		sourceColumn: StandardDeviation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Count
+		dataType: double
+		lineageTag: 83b7c586-3660-4018-8518-e94e4b42c05f
+		summarizeBy: sum
+		sourceColumn: Count
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NullCount
+		dataType: string
+		lineageTag: 11e6213e-89aa-426f-80ea-f32529827cbb
+		summarizeBy: none
+		sourceColumn: NullCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistinctCount
+		dataType: string
+		lineageTag: cb27eba0-7717-4ab5-99fd-975b2e383e77
+		summarizeBy: none
+		sourceColumn: DistinctCount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Profile-eb0def66-a9bc-421f-bfbb-8eef78570fea' = m
+		mode: import
+		source =
+				let
+				    Source = Table.Profile(factInternetSales)
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

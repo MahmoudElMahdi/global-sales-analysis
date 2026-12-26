@@ -1,0 +1,156 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 9.0197322767334178,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 451.8
+          },
+          "nodeIndex": "dimCurrency",
+          "size": {
+            "height": 188.6426618282112,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 414,
+            "y": 666.8
+          },
+          "nodeIndex": "dimCustomer",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 838.92667411044408,
+            "y": 768.29334542947174
+          },
+          "nodeIndex": "dimProduct",
+          "nodeLineageTag": "947acf60-0191-4b19-adbc-2b616ce42238",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 996,
+            "y": 0
+          },
+          "nodeIndex": "dimSalesTerritory",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 809.57866908589438,
+            "y": 334.9013392883553
+          },
+          "nodeIndex": "factInternetSales",
+          "nodeLineageTag": "ffaae512-48bb-4fa3-b1da-f2f2a7f2ac41",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1375.5693359386555,
+            "y": 233.94930244165676
+          },
+          "nodeIndex": "Data Profile",
+          "size": {
+            "height": 279.04666573619454,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 429.05618032550956,
+            "y": 205.16131416560626
+          },
+          "nodeIndex": "Exchange Rates",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1188.336077043097,
+            "y": 618.69725163787541
+          },
+          "nodeIndex": "Calender Table",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1726.6,
+            "y": 0
+          },
+          "nodeIndex": "#Measures",
+          "size": {
+            "height": 459.15195310420188,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2077.6,
+            "y": 0
+          },
+          "nodeIndex": "Data Type",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2441.4,
+            "y": 0
+          },
+          "nodeIndex": "Time Intelligence",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 70.955543900968792,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,231 @@
+table factInternetSales
+	lineageTag: ffaae512-48bb-4fa3-b1da-f2f2a7f2ac41
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a6f225cf-c005-44fc-9f46-8bc41b2e262f
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 51e46ce6-f978-4383-996f-dc6cd54c00f5
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ddb7e55b-7526-4797-96ae-c406720f001f
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		variation Variation
+			isDefault
+			relationship: a1eb4c49-ad0a-4402-acf6-4982bf21d960
+			defaultHierarchy: LocalDateTable_3bf7fe40-0020-4ff9-ac69-1ab580daf452.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShipDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8e93efe5-64f6-4def-bfea-d768fe13aedb
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		variation Variation
+			isDefault
+			relationship: c7c6e9ef-5e9a-425c-a97e-cb485563dcf0
+			defaultHierarchy: LocalDateTable_c56f03f3-3b66-4929-8e85-7642b5325634.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c1319de6-d90d-4068-8c59-9a23f7f2eb48
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 83a7d7ed-384c-4c3d-baa2-aa4db0873dfd
+		summarizeBy: count
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c09620e-2800-4256-acfd-0c0ded0906d8
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderNumber
+		dataType: string
+		lineageTag: 1a605eb9-f991-4ea0-8150-ad766fe5bb94
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderLineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: afb4d502-384e-4c76-9d25-00a9eb5269ff
+		summarizeBy: sum
+		sourceColumn: SalesOrderLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column RevisionNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 177350e5-6645-4cb9-9895-dbd7f9a6922d
+		summarizeBy: sum
+		sourceColumn: RevisionNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: bc3991e5-73b6-4298-970a-59b031d824c3
+		summarizeBy: sum
+		sourceColumn: OrderQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: aa6faadf-c892-45ea-9dda-e083982d11e9
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExtendedAmount
+		dataType: double
+		lineageTag: 4f5847cb-fa50-403d-8650-ab470e1988c4
+		summarizeBy: sum
+		sourceColumn: ExtendedAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPriceDiscountPct
+		dataType: int64
+		formatString: 0
+		lineageTag: 9668c873-76cc-43e2-8dd9-3038ee29084a
+		summarizeBy: sum
+		sourceColumn: UnitPriceDiscountPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountAmount
+		dataType: int64
+		formatString: 0
+		lineageTag: 277c3ad6-d78b-4a7d-995e-c083347f4c34
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductStandardCost
+		dataType: double
+		lineageTag: aab85783-1300-420f-9820-3ccff2f12d14
+		summarizeBy: sum
+		sourceColumn: ProductStandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalProductCost
+		dataType: double
+		lineageTag: 184804fe-b795-4546-bd10-6459658a30a3
+		summarizeBy: sum
+		sourceColumn: TotalProductCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Currency Code'
+		dataType: string
+		lineageTag: 4adc0bb6-3031-4b1d-9c48-09cd6ac3c9cb
+		summarizeBy: none
+		sourceColumn: Currency Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Amount EUR'
+		dataType: double
+		lineageTag: e544eb72-0857-4db7-bfc7-ae56fbcc1e15
+		summarizeBy: sum
+		sourceColumn: Sales Amount EUR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Late Shipment' =
+			
+			IF(factInternetSales[ShipDate] > factInternetSales[DueDate],"Late Shipment","On Time")
+		lineageTag: a012da8a-cfa1-4dbf-9b0e-ebdeaa9c7ecb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition factInternetSales-749e529b-0dfc-4167-9171-bba9cf13c444 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Source), null, true),
+				    factInternetSales_Sheet = Source{[Item="factInternetSales",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(factInternetSales_Sheet,{{"Column1", type any}, {"Column2", type any}, {"Column3", type any}, {"Column4", type any}, {"Column5", type any}, {"Column6", type any}, {"Column7", type any}, {"Column8", type text}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type any}, {"Column20", type any}, {"Column21", type any}, {"Column22", type any}, {"Column23", type any}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductKey", Int64.Type}, {"OrderDate", type date}, {"DueDate", type date}, {"ShipDate", type date}, {"CustomerKey", Int64.Type}, {"PromotionKey", Int64.Type}, {"SalesTerritoryKey", Int64.Type}, {"SalesOrderNumber", type text}, {"SalesOrderLineNumber", Int64.Type}, {"RevisionNumber", Int64.Type}, {"OrderQuantity", Int64.Type}, {"UnitPrice", type number}, {"ExtendedAmount", type number}, {"UnitPriceDiscountPct", Int64.Type}, {"DiscountAmount", Int64.Type}, {"ProductStandardCost", type number}, {"TotalProductCost", type number}, {"29", type any}, {"6", type any}, {"98", type any}, {"19", type any}, {"36", type text}, {"100", type any}}),
+				    #"Unpivoted Only Selected Columns" = Table.Unpivot(#"Changed Type1", {"29", "6", "98", "19", "36", "100"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Only Selected Columns",{{"Attribute", "Currency Key"}, {"Value", "Sales Amount"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each ([Sales Amount] <> "NULL")),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Filtered Rows",{{"Currency Key", Int64.Type}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type2", {"Currency Key"}, dimCurrency, {"CurrencyKey"}, "dimCurrency", JoinKind.LeftOuter),
+				    #"Expanded dimCurrency" = Table.ExpandTableColumn(#"Merged Queries", "dimCurrency", {"CurrencyAlternateKey"}, {"CurrencyAlternateKey"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded dimCurrency",{{"CurrencyAlternateKey", "Currency Code"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns1",{"Currency Key"}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Removed Columns", each true),
+				    #"Merged Queries1" = Table.NestedJoin(#"Filtered Rows1", {"Currency Code"}, dimCurrency, {"CurrencyAlternateKey"}, "dimCurrency", JoinKind.LeftOuter),
+				    #"Expanded dimCurrency1" = Table.ExpandTableColumn(#"Merged Queries1", "dimCurrency", {"Exchange Rate"}, {"Exchange Rate"}),
+				    #"Inserted Division" = Table.AddColumn(#"Expanded dimCurrency1", "Division", each [Sales Amount] / [Exchange Rate], type number),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Inserted Division",{"Sales Amount", "Exchange Rate"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Columns1",{{"Division", "Sales Amount EUR"}})
+				in
+				    #"Renamed Columns2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

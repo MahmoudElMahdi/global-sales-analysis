@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "37701f126613e8081388",
+  "position": {
+    "x": 9.68229954614221,
+    "y": 0,
+    "z": 0,
+    "height": 478.30559757942518,
+    "width": 1186.0816944024207
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Measures"
+                    }
+                  },
+                  "Property": "Concat Filter Selection"
+                }
+              },
+              "queryRef": "#Measures.Concat Filter Selection"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

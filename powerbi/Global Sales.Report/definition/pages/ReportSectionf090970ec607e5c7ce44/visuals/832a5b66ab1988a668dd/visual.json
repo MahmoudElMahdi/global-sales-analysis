@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "832a5b66ab1988a668dd",
+  "position": {
+    "x": 0,
+    "y": 470.5597579425114,
+    "z": 4000,
+    "height": 213.0105900151286,
+    "width": 565.44629349470506
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Measures"
+                    }
+                  },
+                  "Property": "% Indicator YoY Sales Growth"
+                }
+              },
+              "queryRef": "#Measures.% Indicator YoY Sales Growth"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

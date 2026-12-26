@@ -1,0 +1,43 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dimCurrency","dimCustomer","dimProduct","dimSalesTerritory","factInternetSales","Source","Data Profile","Exchange Rates","#Measures","Data Type"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dimCurrency
+ref table DateTableTemplate_05466eb6-183f-455e-a7c9-d30b49e600f1
+ref table dimCustomer
+ref table dimProduct
+ref table LocalDateTable_8f876e2a-86ed-492a-a460-1eb6013ebdf3
+ref table dimSalesTerritory
+ref table factInternetSales
+ref table LocalDateTable_3bf7fe40-0020-4ff9-ac69-1ab580daf452
+ref table LocalDateTable_c56f03f3-3b66-4929-8e85-7642b5325634
+ref table 'Data Profile'
+ref table 'Exchange Rates'
+ref table 'Calender Table'
+ref table #Measures
+ref table 'Data Type'
+ref table 'Time Intelligence'
+
+ref role US
+ref role Canada
+ref role France
+ref role Australia
+ref role Germany
+ref role 'United Kingdom'
+
+ref cultureInfo en-US
+

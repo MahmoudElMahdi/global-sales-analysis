@@ -1,0 +1,8 @@
+/// This parameter manafes the data source
+expression Source = "H:\Power BI\Power BI Projects\Power BI 365 Project\Data.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
+	lineageTag: 1a49c8ae-ec56-4445-8335-92457c0e97d3
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

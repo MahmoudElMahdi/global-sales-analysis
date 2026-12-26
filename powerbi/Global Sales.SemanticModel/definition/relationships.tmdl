@@ -1,0 +1,38 @@
+relationship 77cb851a-1750-4144-a4ad-1964603cbbe1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dimProduct.StartDate
+	toColumn: LocalDateTable_8f876e2a-86ed-492a-a460-1eb6013ebdf3.Date
+
+relationship a1eb4c49-ad0a-4402-acf6-4982bf21d960
+	joinOnDateBehavior: datePartOnly
+	fromColumn: factInternetSales.DueDate
+	toColumn: LocalDateTable_3bf7fe40-0020-4ff9-ac69-1ab580daf452.Date
+
+relationship c7c6e9ef-5e9a-425c-a97e-cb485563dcf0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: factInternetSales.ShipDate
+	toColumn: LocalDateTable_c56f03f3-3b66-4929-8e85-7642b5325634.Date
+
+relationship 728007b7-abea-4ce1-bd85-9b10c13bc250
+	crossFilteringBehavior: bothDirections
+	fromColumn: factInternetSales.CustomerKey
+	toColumn: dimCustomer.CustomerKey
+
+relationship ff051b2a-005c-4e62-9060-5f1891628de3
+	crossFilteringBehavior: bothDirections
+	fromColumn: factInternetSales.ProductKey
+	toColumn: dimProduct.ProductKey
+
+relationship cdcaf7f7-1165-4ab4-bf50-6a8ad0393308
+	crossFilteringBehavior: bothDirections
+	fromColumn: factInternetSales.SalesTerritoryKey
+	toColumn: dimSalesTerritory.SalesTerritoryKey
+
+relationship 2aaf91b6-2d49-4de6-b544-3d94bc1acf42
+	fromColumn: factInternetSales.'Currency Code'
+	toColumn: 'Exchange Rates'.'Currency Code'
+
+relationship a392d092-6d19-4ae3-bd54-45c630ef75f3
+	fromColumn: factInternetSales.OrderDate
+	toColumn: 'Calender Table'.Date
+

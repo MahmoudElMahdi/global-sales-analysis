@@ -1,0 +1,7 @@
+role France
+	modelPermission: read
+
+	tablePermission dimSalesTerritory = [SalesTerritoryCountry] = "France"
+
+	annotation PBI_Id = 0fd7ae43b7404370896edbe71bea1ed0
+

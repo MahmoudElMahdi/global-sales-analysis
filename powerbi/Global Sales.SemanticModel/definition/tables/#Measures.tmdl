@@ -1,0 +1,328 @@
+table #Measures
+	lineageTag: 5ca083ba-2a9e-4bbc-a4fe-bdb5423fe085
+
+	measure 'Total Sales Amount' = SUM ( factInternetSales[Sales Amount EUR] )
+		lineageTag: d515e937-5c0e-45eb-9776-3348c6ae27f6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Number of Sales' = COUNTROWS ( factInternetSales )
+		formatString: 0
+		lineageTag: e53a10cb-3d7a-4f08-983c-0e7f0f7a3190
+
+	measure 'Total Sales Amount CALCULATE' = CALCULATE ( [Total Sales Amount], dimProduct[Color] = "Blue" )
+		lineageTag: f0b6469e-bf4f-4c41-95c3-f1a5f7baf480
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Sales Amount FILTER' =
+			CALCULATE (
+			    [Total Sales Amount],
+			    FILTER ( dimProduct, dimProduct[Color] = "Blue" )
+			)
+		lineageTag: 29fe8beb-7937-4bd4-b37d-3c350570d275
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Sales Amount KEEPFILTERS' = CALCULATE ( [Total Sales Amount], KEEPFILTERS ( dimProduct[Color] = "Blue" ) )
+		lineageTag: 56dc5cb6-c9f1-45f9-84bf-6a04dabe8615
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Orders greater than 100' =
+			
+			CALCULATE (
+			    [Number of Sales],
+			    FILTER ( factInternetSales, '#Measures'[Total Sales Amount] > 100 )
+			)
+		formatString: 0
+		lineageTag: 32a52cd1-84a9-4001-9391-0b3b7df72d92
+
+	measure 'Late Orders' =
+			
+			CALCULATE (
+			    [Total Sales Amount],
+			    KEEPFILTERS ( factInternetSales[Late Shipment] = "Late Shipment" )
+			)
+		lineageTag: 81c9ec35-680c-4d7d-a218-60e37673f3be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Number of Late Orders' =
+			CALCULATE (
+			    [Number of Sales],
+			    KEEPFILTERS ( factInternetSales[Late Shipment] = "Late Shipment" )
+			)
+		formatString: 0
+		lineageTag: 66735182-59e8-4d96-bf4b-8d86b472d5b0
+
+	measure 'Iterator SUMX' =
+			--SUMX with FILTER & RELATED
+			SUMX (
+			    FILTER (
+			        factInternetSales,
+			        RELATED ( dimCustomer[Age Buckets] ) IN VALUES ( dimCustomer[Age Buckets] )
+			    ),
+			    factInternetSales[Sales Amount EUR]
+			)
+		lineageTag: 4f6e5bb6-ddaa-4e85-a1c9-826180fae3e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Sales Amount Selected Age Bucket' =
+			
+			DIVIDE (
+			    [Iterator SUMX],
+			    CALCULATE ( [Total Sales Amount], ALL ( dimCustomer[Age Buckets] ) ),
+			    1
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c4c2415d-82b8-4ad3-8661-115eef7188f8
+
+		changedProperty = FormatString
+
+	measure 'Currency Table Filtered' =
+			IF (
+			    ISFILTERED ( dimCurrency ),
+			    SELECTEDVALUE ( dimCurrency[CurrencyName] ),
+			    "No Currency Selected"
+			)
+		lineageTag: 9ad41828-cf44-423c-8e64-1c79f1bf165e
+
+	measure 'Sales Amount Current Year' =
+			[Total Sales Amount]
+			    - CALCULATE (
+			        [Total Sales Amount],
+			        PARALLELPERIOD ( 'Calender Table'[Date], -12, MONTH )
+			    )
+		lineageTag: 4a35cf20-a474-4f25-b1b9-683d9f5d3f15
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Sales Amount All Except Latest Year' =
+			CALCULATE (
+			    [Total Sales Amount],
+			    PARALLELPERIOD ( 'Calender Table'[Date], -12, MONTH )
+			)
+		lineageTag: f220385f-3c01-4849-9c80-4641eff8d881
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Sales YoY Growth' =
+			
+			--Calculate the sales amount at the last 12 month
+			VAR salesAmountCurrentYear =
+			    [Total Sales Amount]
+			        - CALCULATE (
+			            [Total Sales Amount],
+			            PARALLELPERIOD ( 'Calender Table'[Date], -12, MONTH )
+			        ) --Calculate the total sales amount all year except the last year
+			VAR totalSalesExceptLatestYear =
+			    CALCULATE (
+			        [Total Sales Amount],
+			        PARALLELPERIOD ( 'Calender Table'[Date], -12, MONTH )
+			    )
+			RETURN
+			    DIVIDE ( SalesAmountCurrentYear, TotalSalesExceptLatestYear )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3edbdac1-a465-48e0-ab73-ea8735b3a987
+
+		changedProperty = FormatString
+
+	measure 'Currency Conversion' =
+			
+			-- Getting the total sales amount in base currency EUR
+			VAR salesEUR =
+			    SUM ( factInternetSales[Sales Amount EUR] )
+			RETURN
+			    IF (
+			        ISFILTERED ( dimCurrency[CurrencyAlternateKey] ),
+			        salesEUR
+			            * CALCULATE (
+			                MAX ( dimCurrency[Exchange Rate] ),
+			                TREATAS (
+			                    VALUES ( dimCurrency[CurrencyAlternateKey] ),
+			                    factInternetSales[Currency Code]
+			                )
+			            ),
+			        salesEUR
+			    )
+		lineageTag: b6840c24-f869-4ed0-8325-1a09e6131e89
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Currency Conversion' =
+			
+			VAR salesAllCountries =
+			    CALCULATE ( [Currency Conversion], ALL ( dimSalesTerritory ) )
+			RETURN
+			    DIVIDE ( [Currency Conversion], salesAllCountries )
+		lineageTag: f6cca5e8-30df-43a7-9a14-df184658ea7b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Switched =
+			
+			SWITCH (
+			    SELECTEDVALUE ( 'Data Type'[Type] ),
+			    "Percentage", [% Currency Conversion],
+			    "Number", [Currency Conversion],
+			    [Currency Conversion]
+			)
+		lineageTag: 1ba4d024-8cef-44fb-894e-2f7646209f6b
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Current Selection' =
+			
+			VAR SelectedCustomer =
+			    IF (
+			        ISFILTERED ( dimCustomer[Customer Name] ),
+			        CONCATENATEX (
+			            VALUES ( dimCustomer[Customer Name] ),
+			            dimCustomer[Customer Name],
+			            ", ",
+			            dimCustomer[Customer Name], ASC
+			        )
+			    )
+			VAR SelectedCountry =
+			    SELECTEDVALUE ( dimSalesTerritory[SalesTerritoryCountry] )
+			VAR SelectedProduct =
+			    SELECTEDVALUE ( dimProduct[EnglishProductName] )
+			RETURN
+			    SelectedCustomer & IF ( ISBLANK ( SelectedCustomer ), "", " / " ) & SelectedCountry
+			        & IF ( ISBLANK ( SelectedCountry ), "", " / " ) & SelectedProduct
+			        & IF ( ISBLANK ( SelectedProduct ), "" )
+		lineageTag: ca1b5237-2292-4d5e-bfd4-f82b14165e57
+
+	measure '% Indicator YoY Sales Growth' =
+			
+			SWITCH (
+			    TRUE (),
+			    [% Sales YoY Growth] < 0.1, UNICHAR ( 9660 ),
+			    [% Sales YoY Growth] > 0.1, UNICHAR ( 9650 ),
+			    BLANK ()
+			)
+			    & FORMAT ( [% Sales YoY Growth], "Percent" )
+		lineageTag: 52f05e44-fa81-47e3-bcd6-6b9c37c0064b
+
+	measure 'Concat Filter Selection' =
+			
+			IF (
+			    ISFILTERED ( dimCustomer[Customer Name] ),
+			    CONCATENATEX (
+			        VALUES ( dimCustomer[Customer Name] ),
+			        dimCustomer[Customer Name],
+			        ", ",
+			        dimCustomer[Customer Name], ASC
+			    ),
+			    ""
+			)
+		lineageTag: d35006bd-8561-411d-805f-924ff61a8175
+
+	measure 'Sales Amount LY' =
+			
+			CALCULATE (
+			    [Currency Conversion],
+			    DATEADD ( 'Calender Table'[Date], -1, YEAR )
+			)
+		lineageTag: e2807142-0df8-4e04-949d-598693fedd8a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Amount LM' =
+			
+			CALCULATE (
+			    [Currency Conversion],
+			    DATEADD ( 'Calender Table'[Date], -1, MONTH )
+			)
+		lineageTag: 5e60180e-1a38-4e8c-b903-a4e90b4645af
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Acumulative Sales' =
+			
+			CALCULATE ( [Currency Conversion], DATESYTD ( 'Calender Table'[Date] ) )
+		lineageTag: 70d0a3ca-ada1-4e1d-bb15-2ebeca5f0b4c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Acumulative Sales LY' =
+			
+			CALCULATE ( [Sales Amount LY], DATESYTD ( 'Calender Table'[Date] ) )
+		lineageTag: 00728408-b417-4f3f-9655-f6b3ec26f320
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Year Minus One' =
+			
+			VAR selectedYearMinusOne =
+			    IF (
+			        ISFILTERED ( 'Calender Table'[Year] ),
+			        SELECTEDVALUE ( 'Calender Table'[Year] ) - 1,
+			        "No Year Was Selected"
+			    )
+			RETURN
+			    CALCULATE (
+			        [Currency Conversion],
+			        'Calender Table'[Year] = selectedYearMinusOne
+			    )
+		formatString: 0
+		lineageTag: 5bec090a-5c7b-4c94-be13-88baaadad776
+
+	measure 'LY vs TY Difference' =
+			
+			VAR ty =
+			    CALCULATE (
+			        [Currency Conversion],
+			        'Calender Table'[Year] = SELECTEDVALUE ( 'Calender Table'[Year] )
+			    )
+			RETURN
+			    ty - '#Measures'[Selected Year Minus One]
+		lineageTag: 7337834b-1401-4f85-ab45-6934ea050b22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Title =
+			
+			VAR ty =
+			    SELECTEDVALUE ( 'Calender Table'[Year] )
+			VAR ly =
+			    SELECTEDVALUE ( 'Calender Table'[Year] ) - 1
+			VAR result = ty & " vs " & ly & " Difference"
+			RETURN
+			    IF (
+			        ISFILTERED ( 'Calender Table'[Year] ),
+			        result,
+			        "Please select a year from the year slicer"
+			    )
+		lineageTag: e3f41297-abd1-4f69-bcc7-886610ab3cc7
+
+	measure Color =
+			
+			SWITCH(
+			    TRUE(),
+			        [% Sales YoY Growth] > 0, "Green","Red")
+		lineageTag: 05c1a52c-90fb-4816-bedd-d45759358a4f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Target Sales' = [Number of Sales] * 0.8
+		lineageTag: f840fd54-97ce-4f28-b911-b84eae4e8b64
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition #Measures-fc51f15d-97e8-4987-ba73-e6f956c7987a = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

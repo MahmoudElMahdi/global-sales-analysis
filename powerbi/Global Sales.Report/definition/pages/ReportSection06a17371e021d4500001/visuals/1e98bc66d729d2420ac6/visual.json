@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "1e98bc66d729d2420ac6",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 219.94609164420484,
+    "width": 589.11051212938
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Measures"
+                    }
+                  },
+                  "Property": "Currency Table Filtered"
+                }
+              },
+              "queryRef": "#Measures.Currency Table Filtered"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

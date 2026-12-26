@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "d036d3505e6b074161d3",
+  "position": {
+    "x": 632.25416036308627,
+    "y": 384.38729198184575,
+    "z": 5000,
+    "height": 166.535552193646,
+    "width": 589.65204236006059
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Measures"
+                    }
+                  },
+                  "Property": "Sales Amount Current Year"
+                }
+              },
+              "queryRef": "#Measures.Sales Amount Current Year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "#Measures"
+                    }
+                  },
+                  "Property": "Total Sales Amount All Except Latest Year"
+                }
+              },
+              "queryRef": "#Measures.Total Sales Amount All Except Latest Year"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

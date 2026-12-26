@@ -1,0 +1,61 @@
+table dimSalesTerritory
+	lineageTag: 222bb18c-ec1a-4e4c-afc3-118463aa174f
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ba5f8b9f-dafe-4817-b80a-a823ad3063e7
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryAlternateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f9a8b5c-ac6f-446c-92bf-93d222e4a0be
+		summarizeBy: none
+		sourceColumn: SalesTerritoryAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryRegion
+		dataType: string
+		lineageTag: 3353b330-7fdf-4733-97b7-9be70325b2a1
+		summarizeBy: none
+		sourceColumn: SalesTerritoryRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryCountry
+		dataType: string
+		lineageTag: eb84cd2e-271b-4193-b41b-46c62857b4f7
+		summarizeBy: none
+		sourceColumn: SalesTerritoryCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryGroup
+		dataType: string
+		lineageTag: c0db0a29-79eb-49d7-9c2e-86c63b8df843
+		summarizeBy: none
+		sourceColumn: SalesTerritoryGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimSalesTerritory-a56b7567-3cf8-4f69-ba53-7e0f0525d718 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Source), null, true),
+				    dimSalesTerritory_Sheet = Source{[Item="dimSalesTerritory",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dimSalesTerritory_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SalesTerritoryKey", Int64.Type}, {"SalesTerritoryAlternateKey", Int64.Type}, {"SalesTerritoryRegion", type text}, {"SalesTerritoryCountry", type text}, {"SalesTerritoryGroup", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [SalesTerritoryRegion] <> "NA")
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

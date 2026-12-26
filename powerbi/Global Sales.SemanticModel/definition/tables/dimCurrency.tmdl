@@ -1,0 +1,58 @@
+table dimCurrency
+	lineageTag: 92098ba8-89b0-4a5e-8a22-60d65d6d0484
+
+	column CurrencyKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 91c44d39-248c-4543-8ef7-5462b6818d6b
+		summarizeBy: count
+		sourceColumn: CurrencyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyAlternateKey
+		dataType: string
+		lineageTag: 5ddad38f-de6f-4b5c-b95f-4aa9620cc849
+		summarizeBy: none
+		sourceColumn: CurrencyAlternateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyName
+		dataType: string
+		lineageTag: c925ee44-41eb-4445-87ad-456384d4b305
+		summarizeBy: none
+		sourceColumn: CurrencyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		lineageTag: c1732273-0329-4547-af19-ac3e236e142c
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dimCurrency-d300bc9b-6350-4e3e-92b7-cb1e29860b8a = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(Source), null, true),
+				    dimCurrency_Sheet = Source{[Item="dimCurrency",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(dimCurrency_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CurrencyKey", Int64.Type}, {"CurrencyAlternateKey", type text}, {"CurrencyName", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"CurrencyAlternateKey"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each [CurrencyName] = "Australian Dollar" or [CurrencyName] = "Canadian Dollar" or [CurrencyName] = "Deutsche Mark" or [CurrencyName] = "EURO" or [CurrencyName] = "United Kingdom Pound" or [CurrencyName] = "US Dollar"),
+				    #"Merged Queries" = Table.NestedJoin(#"Filtered Rows", {"CurrencyAlternateKey"}, #"Exchange Rates", {"Currency Code"}, "Exchange Rates", JoinKind.LeftOuter),
+				    #"Expanded Exchange Rates" = Table.ExpandTableColumn(#"Merged Queries", "Exchange Rates", {"Exchange Rate"}, {"Exchange Rate"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Expanded Exchange Rates",null,1,Replacer.ReplaceValue,{"Exchange Rate"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

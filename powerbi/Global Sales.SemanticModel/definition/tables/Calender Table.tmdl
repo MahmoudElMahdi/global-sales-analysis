@@ -1,0 +1,65 @@
+table 'Calender Table'
+	lineageTag: c9a7b4bf-e0a9-4f78-9fb3-f3a080a9c0ea
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: d7f95369-2358-44ae-a31f-aaefa12d184b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 7ce7614b-e3e6-42e8-83d3-3640194e506b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		formatString: 0
+		lineageTag: db9e38f6-4177-4968-b02f-5e6af8115404
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: d99771c6-a8a3-4c8b-81a6-e0f00e5ea0b1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		lineageTag: d909a909-ed89-47d0-97f0-d0f4d25553fc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Calender Table-6d28f842-2a87-4e4e-b5e9-28370db39451' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDARAUTO(),
+				        "Year",YEAR([Date]),
+				        "Month",MONTH([Date]),
+				        "Month Name", FORMAT([Date],"MMMM"),
+				        "Month Year", FORMAT([Date],"MM/YYYY")
+				        )
+
+	annotation PBI_Id = fb1f4d620c364fd18cf351588fe5305b
+

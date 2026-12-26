@@ -1,0 +1,35 @@
+table 'Time Intelligence'
+	lineageTag: f4eb9f7e-1f08-4ea1-871d-cb66f42f84b1
+
+	calculationGroup
+
+		calculationItem YTD = CALCULATE ( SELECTEDMEASURE (), DATESYTD ( 'Calender Table'[Date] ) )
+
+		calculationItem MTD = CALCULATE ( SELECTEDMEASURE (), DATESMTD ( 'Calender Table'[Date] ) )
+
+		calculationItem PY = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'Calender Table'[Date] ) )
+
+		calculationItem YoY =
+				VAR TY = SELECTEDMEASURE()
+				VAR PY = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'Calender Table'[Date] ) )
+				RETURN
+				TY - PY
+
+	column Name
+		dataType: string
+		lineageTag: 6ed6b464-5a39-43e2-b1d9-50d5b769aa30
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: 9cc250dc-7269-4987-9899-c50bd632f493
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
