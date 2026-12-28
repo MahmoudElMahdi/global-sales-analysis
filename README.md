@@ -119,8 +119,7 @@ global-sales-analysis/
 │   ├── Global Sales.Report/                   # PBIR report definitions, pages & bookmarks
 │   └── Global Sales.SemanticModel/            # TMDL semantic model, measures, calc groups & RLS
 └── presentation/
-    ├── Global_Sales_Executive_Deck.pptx       # 9-slide executive stakeholder presentation (16:9)
-    └── build_deck.py                          # Reproducible python-pptx generator script
+    └── Global_Sales_Executive_Deck.pptx       # 9-slide executive stakeholder presentation (16:9)
 ```
 
 ---
